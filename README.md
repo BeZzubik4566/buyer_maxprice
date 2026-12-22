@@ -6,7 +6,6 @@
 
 https://huggingface.co/XeOneD/avito-winter-price-reader-1dd33ae6?utm_source=chatgpt.com
 Мой вывод: для этой задачи есть смысл использовать готовые архитектуры на базе RuBERT/RoBERTa.
-напиши пожалуйста готовый код
 
 2. Как запустить?
 Запуск (Colab / Kaggle, нужен GPU):
