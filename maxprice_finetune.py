@@ -1,31 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Avito: максимальная цена покупателя в диалоге -- дообучение трансформера (RuBERT / ruRoBERTa и т.п.).
-
-Постановка: extractive QA в стиле SQuAD v2.
-  * весь диалог склеивается в один текст:  "<Категория>. Покупатель: ... Продавец: ... Покупатель: ..."
-  * модель (AutoModelForQuestionAnswering) предсказывает начало и конец спана с ценой;
-  * позиция [CLS]/<s> = "цены нет" (NONE);
-  * ответом могут быть ТОЛЬКО токены внутри реплик покупателя (остальные позиции маскируются в softmax);
-  * длинные диалоги режутся скользящим окном (max_len / stride), результаты окон объединяются;
-  * если цель встречается в диалоге несколько раз, обучение идёт по маргинальной вероятности всех вхождений;
-  * порог NONE подбирается на val (max точности), сохраняется в threshold.json.
-
-Запуск (Colab / Kaggle, нужен GPU):
-  pip install -q transformers tokenizers pandas
-  python avito_price_finetune.py --data_dir /content/data --out_dir out_rr \
-      --model_name ai-forever/ruRoberta-large --epochs 3 --lr 1.5e-5 \
-      --batch_size 8 --grad_accum 4 --max_len 512
-
-  Быстрее/легче:  --model_name DeepPavlov/rubert-base-cased  (или cointegrated/rubert-tiny2)
-  Нехватка памяти: --batch_size 4 --grad_accum 8  и/или  --grad_ckpt  и/или  --max_len 384
-  Финальный фит на train+val:  --train_on_val --threshold <значение из threshold.json прошлого запуска>
-  Только предсказание:  --predict_only --model_name out_rr/best
-
-В --data_dir должны лежать train.csv, val.csv, test.csv.
-Результат: out_dir/answer.csv (chat_id,target_price), out_dir/val_predictions.csv, out_dir/best/ (модель+токенайзер).
-"""
 import argparse
 import csv
 import json
