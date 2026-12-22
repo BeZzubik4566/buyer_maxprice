@@ -30,12 +30,10 @@ python maxprice_finetune.py --data_dir . --out_dir out_rr \
 Результат: out_rr/answer.csv, out_rr/val_predictions.csv, out_rr/threshold.json, веса в out_rr/best/.
 
 Полезные режимы:
-
 не хватает памяти: --batch_size 4 --grad_accum 8 --grad_ckpt;
 быстрая проверка пайплайна: --limit 200 --model_name cointegrated/rubert-tiny2;
 только предсказание по обученной модели: --predict_only --model_name out_rr/best --out_dir out_rr;
 финальное обучение на train+val: --train_on_val --threshold <значение из threshold.json>.
-
 
 3. Ошибки
 Что было не так. Функция parse_amount переводит найденную сумму в число, это один из признаков модели. Она читала только первую группу цифр и неверно понимала часть сокращений:
