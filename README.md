@@ -22,7 +22,7 @@ https://huggingface.co/XeOneD/avito-winter-price-reader-1dd33ae6?utm_source=chat
 !python maxprice_finetune.py --data_dir . --out_dir out_rr
 ```
 
-### Как получить решение?
+### 3. Как получить решение?
 
 Ответ для test.csv: `out_rr/answer.csv` (колонки `chat_id,target_price`).
 Там же: `val_predictions.csv`, `threshold.json` и веса модели в `best/`.
@@ -36,7 +36,7 @@ files.download("out_rr/answer.csv")
 
 В Kaggle файл будет в панели Output, в папке `buyer_maxprice/out_rr`.
 
-### Другие режимы
+### 4. Другие режимы
 
 Если не хватает памяти:
 
@@ -58,5 +58,5 @@ files.download("out_rr/answer.csv")
 
 Ответ этого запуска будет в `out_full/answer.csv`.
 
-3. Ошибки
+## 5.Ошибки
 Что было не так. Функция parse_amount переводит найденную сумму в число, это один из признаков модели. Она читала только первую группу цифр и неверно понимала часть сокращений:
