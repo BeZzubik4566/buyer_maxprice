@@ -18,7 +18,6 @@ https://huggingface.co/XeOneD/avito-winter-price-reader-1dd33ae6?utm_source=chat
 %cd buyer_maxprice
 !pip install -q transformers tokenizers pandas
 !python maxprice_finetune.py --data_dir . --out_dir out_rr
-```
 
 Как получить решение?
 
